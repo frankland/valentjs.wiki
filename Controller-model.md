@@ -15,9 +15,10 @@ import Controller from 'valent/controller/controller-model';
 - [Add resolve functions](#add-resolve-functions)
 - [Set template](#set-template)
 - [Set template url](#set-template-url)
-- [urlBuilder()](#urlbuilder)
-- [addDependency()](#adddependency)
+- [Add url builder](#add-url-builder)
+- [Add dependencies](#add-dependencies)
 - [Getters](#getters)
+- [Add controller model to manager](#add-controller-model-to-manager)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -161,11 +162,11 @@ var homeController = new ControllerModel('home.index');
 homeController.setTemplateUrl('/templates/home.html');
 ```
 
-## urlBuilder()
+## Add url builder
 Description will be added when UrlSerializer and UrlStruct will be added to Valent
 
 
-## addDependency()
+## Add dependencies
 Deprecated
 
 ## Getters
@@ -176,3 +177,20 @@ Deprecated
 - getSource()
 - getRoute()
 - hasRoute()
+
+## Add controller model to manager
+```js
+import ControllerModel from 'valent/controller/controller-model';
+import Valent from 'valent';
+
+class HomeController {
+    constructor() {}
+}
+
+var homeController = new ControllerModel('home.index');
+
+homeController.setSource(HomeController);
+homeController.addUrl('/home/index.html');
+
+Valent.addController(homeController);
+```

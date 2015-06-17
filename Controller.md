@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Controllers](#controllers)
+  - [Add controller model](#add-controller-model)
+  - [Add controller using flow](#add-controller-using-flow)
+  - [Controller and template](#controller-and-template)
+- [{{ controller.name }}](#-controllername-)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Controllers
 
 There are two way to register controller:
@@ -51,7 +63,7 @@ class HomeController {
     constructor() {
         this.name = 'Valent';
     }
-    
+
     clickMe() {
         this.name = 'Clicked';
     }
@@ -68,4 +80,3 @@ class HomeController {
 In template controller's context is presented as 'controller' object. At the first look this may look is not convenient
 but this is good experience. Errors that relate to undefined $scope attributes will not occur. For example when you add
 `ng-model="name"` to input that is under `ng-if` and initial value is undefined.
-
