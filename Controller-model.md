@@ -15,9 +15,10 @@ import Controller from 'valent/controller/controller-model';
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-## Controller model methods
+# Controller model
 
-#### constructor(String name, ...[Resolvers])
+### constructor
+`constructor(String name, ...[Resolvers])`
 Options:
 - name: controller name. Will be used for routing and Url serializers.
 ```js
@@ -25,7 +26,8 @@ import ControllerModel from 'valent/controller/controller-model';
 var homeController = new ControllerModel('home.index');
 ```
 
-#### setApplicationName(String name)
+### Set controller's application
+`setApplicationName(String name)`
 This is optional method. By default will be used application name which is passed to bootstrap.
 ```js
 import ControllerModel from 'valent/controller/controller-model';
