@@ -1,3 +1,5 @@
+# Controller model
+
 ```js
 import Controller from 'valent/controller/controller-model';
 ```
@@ -15,9 +17,7 @@ import Controller from 'valent/controller/controller-model';
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Controller model
-
-### constructor
+## constructor
 `constructor(String name, ...[Resolvers])`
 
 Options:
@@ -27,7 +27,7 @@ import ControllerModel from 'valent/controller/controller-model';
 var homeController = new ControllerModel('home.index');
 ```
 
-### Set controller's application
+## Set controller's application
 `setApplicationName(String name)`
 
 This is optional method. By default will be used application name which is passed to bootstrap.
@@ -37,7 +37,9 @@ var homeController = new ControllerModel('home.index');
 homeController.setApplicationName('frankland');
 ```
 
-#### setSource(Function|Class src)
+## Add controller function
+`setSource(Function|Class src)`
+
 Set controller's function that will be created as instance using `new`. If using ES6 - class.
 ```js
 import ControllerModel from 'valent/controller/controller-model';
@@ -50,8 +52,10 @@ var homeController = new ControllerModel('home.index');
 homeController.setSource(HomeController);
 ```
 
-#### addUrl(String url)
-Add url for this controller. RouteModel will be created automatically and override `setRoute(RouteModel route)`.
+## Attach controller to url
+`addUrl(String url)`
+
+This is simple case of `setRoute()`. Add url for this controller. RouteModel will be created automatically and override `setRoute(RouteModel route)`.
 Support multiple **url** adding.
 ```js
 import ControllerModel from 'valent/controller/controller-model';
@@ -61,7 +65,9 @@ homeController.addUrl('/home.html');
 ```
 
 
-#### setRoute(RouteModel route)
+## Attach controller to route
+`setRoute(RouteModel route)`
+
 Add RouteModel for this controller. Override model that created automatically at `addUrl(String url)`
 ```js
 import ControllerModel from 'valent/controller/controller-model';
