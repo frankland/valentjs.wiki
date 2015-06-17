@@ -13,6 +13,11 @@ import Controller from 'valent/controller/controller-model';
 - [Attach controller to url](#attach-controller-to-url)
 - [Attach controller to route](#attach-controller-to-route)
 - [Add resolve functions](#add-resolve-functions)
+- [Set template](#set-template)
+- [Set template url](#set-template-url)
+- [urlBuilder()](#urlbuilder)
+- [addDependency()](#adddependency)
+- [Getters](#getters)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -109,7 +114,7 @@ homeController.addResolve('ifUserHasAccess', (routeModel) => {
 Options for one argument:
  - Object of key:func as described above.
 
- ```js
+```js
 import ControllerModel from 'valent/controller/controller-model';
 import User from 'models/user';
 
@@ -142,8 +147,8 @@ homeController.setTemplate('<div>{{ controller.name }} </div>');
 ## Set template url
 `setTemplateUrl(String templateUrl)`
 
-    NOTE: Template will be added to route instance that is attached to controller. So before this method you should call `addRoute()`
-    or `setRoute()` methods
+  NOTE: Template will be added to route instance that is attached to controller. So before this method you should call `addRoute()`
+  or `setRoute()` methods
 
 Set templateUrl for controller's route.  Will throw error if **template** was set before.
 
