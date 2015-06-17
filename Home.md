@@ -1,16 +1,17 @@
+# Valent
+
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
-
 - [Valent](#valent)
+
+- [Description](#description)
 - [Valent components](#valent-components)
 - [Valent for angular](#valent-for-angular)
-  - [Valent angular TODO](#valent-angular-todo)
+- [Valent angular TODO](#valent-angular-todo)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Valent
-
+## Description
 Valent is the intermediate step between code and frontend framework.
 
 Goal - provide models with agreed interface that could be converted into any other framework. At current version Valent
@@ -20,14 +21,14 @@ provide converters for angular.
 - This is not a new framework. This is just wrapper for existing
 - There are still no released version :)
 
-# Valent components
+## Valent components
 
 - Controller
 - Directive (web component)
 - Route
 - Factory (will be removed in near future)
 
-# Valent for angular
+## Valent for angular
 
 Easiest way to develop angular application. Valent removes a lot of cases where you could do wrong:
 
