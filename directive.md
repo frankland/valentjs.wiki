@@ -103,7 +103,6 @@ import Directive from 'valent/directive';
 
 class HelloWorldController {
     constructor(params, pipes) {
-
         // get current value
         this.name = params.get('name');
 
