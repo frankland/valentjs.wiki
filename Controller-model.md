@@ -1,6 +1,20 @@
 ```js
 import Controller from 'valent/controller/controller-model';
 ```
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+
+- [Controller model methods](#controller-model-methods)
+    - [constructor(String name, ...[Resolvers])](#constructorstring-name-resolvers)
+    - [setApplicationName(String name)](#setapplicationnamestring-name)
+    - [setSource(Function|Class src)](#setsourcefunction%7Cclass-src)
+    - [addUrl(String url)](#addurlstring-url)
+    - [setRoute(RouteModel route)](#setrouteroutemodel-route)
+  - [addResolve(String key, Function func) | (Object {String key: Function func})](#addresolvestring-key-function-func-%7C-object-string-key-function-func)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Controller model methods
 
 #### constructor(String name, ...[Resolvers])
@@ -25,7 +39,7 @@ Set controller's function that will be created as instance using `new`. If using
 import ControllerModel from 'valent/controller/controller-model';
 
 class HomeController {
-  
+
 }
 
 var homeController = new ControllerModel('home.index');
@@ -60,11 +74,11 @@ homeController.setRoute(homeRoute);
 
 ### addResolve(String key, Function func) | (Object {String key: Function func})
 Add resolvers to controller's route. Return values of resolvers functions could be Promises and resolved results will be passed as arguments to controller constructor.
-Could be added in two ways. 
+Could be added in two ways.
 Options for two arguments:
 
 - key - resolve key
-- func - resolver function. Doest not support angular like style when function is registered as array of dependencies. 
+- func - resolver function. Doest not support angular like style when function is registered as array of dependencies.
 ```js
 import ControllerModel from 'valent/controller/controller-model';
 import User from 'models/user';
@@ -91,7 +105,7 @@ homeController.addResolve({
   }
 });
 ```
- 
+
 #### setTemplate(String template)
 Set template for controller's route. Will throw error if **templateUrl** was set before.
 ```js
