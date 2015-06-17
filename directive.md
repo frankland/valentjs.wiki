@@ -3,80 +3,57 @@
 
 
 - [Directives](#directives)
-  - [Add controller model](#add-controller-model)
-  - [Add controller using flow](#add-controller-using-flow)
-  - [Controller and template](#controller-and-template)
-- [{{ controller.name }}](#-controllername-)
+  - [Using directive model](#using-directive-model)
+  - [Using directive flow](#using-directive-flow)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Directives
 
-There are two way to register controller:
+There are two way to register directive:
 
 - using directive model
 - using directive flow
 
 There are no core difference between them just use as you like.
 
-## Add controller model
+## Using directive model
 
 ```js
-import ControllerModel from 'valent/controller/controller-model';
+import DirectvieModel from 'valent/directive/directive-model';
 import Valent from 'valent';
 
-class HomeController {
-    constructor() {
+class HelloWorldController {
+    constructor(params, pipes) {
     }
 }
 
-var homeController = new ControllerModel('home.index');
+var helloWorldDirective = new DirectvieModel('hellow-world');
 
-homeController.setSource(HomeController);
-homeController.addUrl('/home/index.html');
+helloWorldDirective.setController(HomeController);
+helloWorldDirective.setTemplate('<div>...</div>');
 
-Valent.addController(homeController);
+Valent.addDirective(helloWorldDirective);
 ```
 
-
-## Add controller using flow
-In this way you dont need to manually add controller to Valent.
-
-```js
-import Controller from 'valent/controller';
-
-class HomeController {
-
-}
-
-Controller('home.index')
-    .src(HomeController)
-    .templateUrl('/home/index.html');
-```
-
-## Controller and template
-
-
-```js
-
-class HomeController {
-    constructor() {
-        this.name = 'Valent';
-    }
-
-    clickMe() {
-        this.name = 'Clicked';
-    }
-}
-```
-
+Usage in tempaltes:
 ```html
-<div>
-  <h1>{{ controller.name }}</h1>
-  <button ng-click="controller.clickMe()">Click me</button>
-</div>
+<hello-world></hello-world>
 ```
 
-In template controller's context is presented as 'controller' object. At the first look this may look is not convenient
-but this is good experience. Errors that relate to undefined $scope attributes will not occur. For example when you add
-`ng-model="name"` to input that is under `ng-if` and initial value is undefined.
+
+## Using directive flow
+In this way you dont need to manually add directive to Valent.
+
+```js
+import Directive from 'valent/directive';
+
+class HelloWorldController {
+    constructor(params, pipes) {
+    }
+}
+
+Directive('hello-world')
+    .controller(HomeController)
+    .template('<div>...</div>');
+```

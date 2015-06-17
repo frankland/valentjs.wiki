@@ -5,9 +5,11 @@
 
 
 - [Ways to register controller](#ways-to-register-controller)
-- [Add controller model](#add-controller-model)
-- [Add controller using flow](#add-controller-using-flow)
+- [Using controller model](#using-controller-model)
+- [Using controller flow](#using-controller-flow)
 - [Controller and template](#controller-and-template)
+- [Constructor arguments](#constructor-arguments)
+- [Destructor](#destructor)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -20,7 +22,7 @@ There are two way to register controller:
 
 There are no core difference between them just use as you like.
 
-## Add controller model
+## Using controller model
 
 ```js
 import ControllerModel from 'valent/controller/controller-model';
@@ -35,12 +37,13 @@ var homeController = new ControllerModel('home.index');
 
 homeController.setSource(HomeController);
 homeController.addUrl('/home/index.html');
+homeController.setTemplat('<div>...</div>');
 
 Valent.addController(homeController);
 ```
 
 
-## Add controller using flow
+## Using controller flow
 In this way you dont need to manually add controller to Valent.
 
 ```js
@@ -52,7 +55,8 @@ class HomeController {
 
 Controller('home.index')
     .src(HomeController)
-    .templateUrl('/home/index.html');
+    .url('/home/index.html')
+    .template('<div>...</div>');
 ```
 
 ## Controller and template
@@ -81,3 +85,15 @@ class HomeController {
 In template controller's context is presented as 'controller' object. At the first look this may look is not convenient
 but this is good experience. Errors that relate to undefined $scope attributes will not occur. For example when you add
 `ng-model="name"` to input that is under `ng-if` and initial value is undefined.
+
+
+## Constructor arguments
+
+By default - there are no arguments. But if there are added resolvers to route that attached to controller - resolvers results will be passed to
+controller constructor. If any of these dependencies are promises, the router will wait for them all to be resolved or one to be rejected before the controller is instantiated. If all the promises are resolved successfully, the values of the resolved promises are injected and **routeChangeSuccess** event is fired. If any of the promises are rejected the **routeChangeError** event is fired.
+Angular doc about route resolve.
+
+## Destructor
+`.desctructor()`
+
+If this method exists - will be called after controller's scope destroyed.
