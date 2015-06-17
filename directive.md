@@ -148,7 +148,7 @@ class HomeController {
 or
 
 ```html
-<hello-world debug='true'></hello-world>
+<hello-world debug="true"></hello-world>
 ```
 
 In debug mode each change in controller's view will be logged to console.
