@@ -138,6 +138,9 @@ homeController.addResolve({
 
 Set template for controller's route. Will throw error if **templateUrl** was set before.
 
+Options:
+- template: if type is String - will be set as tempalte content. If type is Function - template content will be result of this function.
+
 ```js
 import ControllerModel from 'valent/controller/controller-model';
 import User from 'models/user';
