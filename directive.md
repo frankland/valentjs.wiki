@@ -6,6 +6,10 @@
 
 - [Using directive model](#using-directive-model)
 - [Using directive flow](#using-directive-flow)
+- [Directive controller's constructor arguments](#directive-controllers-constructor-arguments)
+- [Destructor](#destructor)
+- [Directive params](#directive-params)
+- [Directive pipes](#directive-pipes)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -37,7 +41,7 @@ helloWorldDirective.setTemplate('<div>...</div>');
 Valent.addDirective(helloWorldDirective);
 ```
 
-Usage in tempaltes:
+Usage in templates:
 ```html
 <hello-world></hello-world>
 ```
@@ -58,3 +62,69 @@ Directive('hello-world')
     .controller(HomeController)
     .template('<div>...</div>');
 ```
+
+## Directive controller's constructor arguments
+
+There are always two arguments:
+
+- DirectiveParams
+- Pipes
+
+## Destructor
+`.desctructor()`
+
+If this method exists - will be called after controller's scope destroyed.
+
+```js
+import Directive from 'valent/directive';
+
+class HelloWorldController {
+    constructor(params, pipes) {
+    }
+
+    desctructor() {
+
+    }
+}
+
+Directive('hello-world')
+    .controller(HomeController)
+    .template('<div>...</div>');
+```
+
+
+## Directive params
+
+Configured directive parameters are available through DirectiveParams.
+
+```js
+import Directive from 'valent/directive';
+
+class HelloWorldController {
+    constructor(params, pipes) {
+
+        // get current value
+        this.name = params.get('name');
+
+        // add watcher for this param
+        params.watch('name', (name) => this.name = name);
+    }
+
+    desctructor() {
+
+    }
+}
+
+Directive('hello-world')
+    .controller(HomeController)
+    .template('<div>...</div>')
+    .scope({
+        name: '='
+    });
+```
+If try to get or start watching param that is not configured - error will be thrown.
+
+
+## Directive pipes
+
+Here will be link to separated wiki page :)

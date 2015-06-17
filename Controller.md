@@ -101,6 +101,10 @@ If this method exists - will be called after controller's scope destroyed.
 import Controller from 'valent/controller';
 
 class HomeController {
+  constructor() {
+
+  }
+  
   destructor() {
 
   }

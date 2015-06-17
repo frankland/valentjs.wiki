@@ -56,3 +56,4 @@ Features:
 - [ ] Redev Angular converters. Remove static methods?
 - [ ] Update components/serializer
 - [ ] Add components/url-serializer and components/url-struct to UrlManager
+- [ ] Unbind methods and config attributes names form angular concepts 
