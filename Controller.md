@@ -97,3 +97,15 @@ Angular doc about route resolve.
 `.desctructor()`
 
 If this method exists - will be called after controller's scope destroyed.
+```js
+import Controller from 'valent/controller';
+
+class HomeController {
+  destructor() {
+
+  }
+}
+
+Controller('home.index')
+    .src(HomeController);
+```
