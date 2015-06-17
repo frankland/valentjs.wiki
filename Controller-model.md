@@ -7,13 +7,12 @@ import Controller from 'valent/controller/controller-model';
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 
-- [Controller model](#controller-model)
-    - [constructor](#constructor)
-    - [Set controller's application](#set-controllers-application)
-      - [setSource(Function|Class src)](#setsourcefunction%7Cclass-src)
-      - [addUrl(String url)](#addurlstring-url)
-      - [setRoute(RouteModel route)](#setrouteroutemodel-route)
-    - [addResolve(String key, Function func) | (Object {String key: Function func})](#addresolvestring-key-function-func-%7C-object-string-key-function-func)
+- [constructor](#constructor)
+- [Set controller's application](#set-controllers-application)
+- [Add controller function](#add-controller-function)
+- [Attach controller to url](#attach-controller-to-url)
+- [Attach controller to route](#attach-controller-to-route)
+  - [addResolve(String key, Function func) | (Object {String key: Function func})](#addresolvestring-key-function-func-%7C-object-string-key-function-func)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
