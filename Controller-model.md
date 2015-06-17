@@ -5,13 +5,13 @@ import Controller from 'valent/controller/controller-model';
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 
-- [Controller model methods](#controller-model-methods)
-    - [constructor(String name, ...[Resolvers])](#constructorstring-name-resolvers)
-    - [setApplicationName(String name)](#setapplicationnamestring-name)
-    - [setSource(Function|Class src)](#setsourcefunction%7Cclass-src)
-    - [addUrl(String url)](#addurlstring-url)
-    - [setRoute(RouteModel route)](#setrouteroutemodel-route)
-  - [addResolve(String key, Function func) | (Object {String key: Function func})](#addresolvestring-key-function-func-%7C-object-string-key-function-func)
+- [Controller model](#controller-model)
+    - [constructor](#constructor)
+    - [Set controller's application](#set-controllers-application)
+      - [setSource(Function|Class src)](#setsourcefunction%7Cclass-src)
+      - [addUrl(String url)](#addurlstring-url)
+      - [setRoute(RouteModel route)](#setrouteroutemodel-route)
+    - [addResolve(String key, Function func) | (Object {String key: Function func})](#addresolvestring-key-function-func-%7C-object-string-key-function-func)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -19,6 +19,7 @@ import Controller from 'valent/controller/controller-model';
 
 ### constructor
 `constructor(String name, ...[Resolvers])`
+
 Options:
 - name: controller name. Will be used for routing and Url serializers.
 ```js
@@ -28,6 +29,7 @@ var homeController = new ControllerModel('home.index');
 
 ### Set controller's application
 `setApplicationName(String name)`
+
 This is optional method. By default will be used application name which is passed to bootstrap.
 ```js
 import ControllerModel from 'valent/controller/controller-model';
