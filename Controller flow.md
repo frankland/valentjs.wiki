@@ -99,7 +99,7 @@ class HomeController {
 
 Controller('home.index')
   .src(HomeController)
-  .template('<div>{{ controller.name }}</div>');
+  .template('<div>...</div>');
 ```
 
 ## Set template url
