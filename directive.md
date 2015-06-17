@@ -136,16 +136,16 @@ Here will be link to separated wiki page :)
 There are two wasy to enable debug mode:
 
 - As controller attribute (in this case debug mode will be enabled **for all directives** with the same name)
-    ```js
-    class HomeController {
-      constructor() {
-        this.debug = true;
-      }
-    ```
+  ```js
+  class HomeController {
+    constructor() {
+      this.debug = true;
+    }
+  ```
 - As directive params. In this case debug mode will be enabled **for certain** directive**
-    ```html
+  ```html
     <hello-world debug="true"></hello-world>
-    ```
+  ```
 
 In debug mode each change in controller's view will be logged to console.
 
