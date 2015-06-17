@@ -1,14 +1,15 @@
+# Directives
+
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 
-- [Directives](#directives)
-  - [Using directive model](#using-directive-model)
-  - [Using directive flow](#using-directive-flow)
+- [Using directive model](#using-directive-model)
+- [Using directive flow](#using-directive-flow)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Directives
+
 
 There are two way to register directive:
 
