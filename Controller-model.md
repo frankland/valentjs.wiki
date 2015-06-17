@@ -95,7 +95,8 @@ homeController.setRoute(homeRoute);
 
 Add resolvers to controller's route. Return values of resolvers functions could be Promises and resolved results will be passed as arguments to controller constructor.
 Could be added in two ways.
-Options for two arguments:
+
+Options for **two** arguments:
 
 - key - resolve key
 - func - resolver function. Doest not support angular like style when function is registered as array of dependencies.
@@ -111,7 +112,7 @@ homeController.addResolve('ifUserHasAccess', (routeModel) => {
 });
 ```
 
-Options for one argument:
+Options for **one** argument:
  - Object of key:func as described above.
 
 ```js
