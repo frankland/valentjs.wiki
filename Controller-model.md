@@ -7,16 +7,16 @@ import Controller from 'valent/controller/controller-model';
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 
-- [constructor](#constructor)
+- [Constructor](#constructor)
 - [Set controller's application](#set-controllers-application)
 - [Add controller function](#add-controller-function)
 - [Attach controller to url](#attach-controller-to-url)
 - [Attach controller to route](#attach-controller-to-route)
-  - [addResolve(String key, Function func) | (Object {String key: Function func})](#addresolvestring-key-function-func-%7C-object-string-key-function-func)
+- [Add resolve functions](#add-resolve-functions)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-## constructor
+## Constructor
 `constructor(String name, ...[Resolvers])`
 
 Options:
@@ -81,7 +81,13 @@ var homeController = new ControllerModel('home.index');
 homeController.setRoute(homeRoute);
 ```
 
-### addResolve(String key, Function func) | (Object {String key: Function func})
+
+## Add resolve functions
+`addResolve(String key, Function func) | (Object {String key: Function func})`
+
+  NOTE: Resolvers will be added to route instance that is attached to controller. So before this method you should call `addRoute()`
+  or `setRoute()` methods
+
 Add resolvers to controller's route. Return values of resolvers functions could be Promises and resolved results will be passed as arguments to controller constructor.
 Could be added in two ways.
 Options for two arguments:
@@ -99,8 +105,10 @@ homeController.addResolve('ifUserHasAccess', (routeModel) => {
   return  User.hasAccess(pageId);
 });
 ```
+
 Options for one argument:
  - Object of key:func as described above.
+
  ```js
 import ControllerModel from 'valent/controller/controller-model';
 import User from 'models/user';
@@ -115,8 +123,14 @@ homeController.addResolve({
 });
 ```
 
-#### setTemplate(String template)
+## Set template
+`setTemplate(String template)`
+
 Set template for controller's route. Will throw error if **templateUrl** was set before.
+
+  NOTE: Template will be added to route instance that is attached to controller. So before this method you should call `addRoute()`
+  or `setRoute()` methods
+
 ```js
 import ControllerModel from 'valent/controller/controller-model';
 import User from 'models/user';
@@ -125,8 +139,14 @@ var homeController = new ControllerModel('home.index');
 homeController.setTemplate('<div>{{ controller.name }} </div>');
 ```
 
-#### setTemplateUrl(String templateUrl)
+## Set template url
+`setTemplateUrl(String templateUrl)`
+
 Set templateUrl for controller's route.  Will throw error if **template** was set before.
+
+  NOTE: Template will be added to route instance that is attached to controller. So before this method you should call `addRoute()`
+  or `setRoute()` methods
+
 ```js
 import ControllerModel from 'valent/controller/controller-model';
 import User from 'models/user';
@@ -135,14 +155,14 @@ var homeController = new ControllerModel('home.index');
 homeController.setTemplateUrl('/templates/home.html');
 ```
 
-#### urlBuilder()
+## urlBuilder()
 Description will be added when UrlSerializer and UrlStruct will be added to Valent
 
 
-#### addDependency()
+## addDependency()
 Deprecated
 
-#### Getters
+## Getters
 
 - getName()
 - hasApplication()
