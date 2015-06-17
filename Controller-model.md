@@ -126,10 +126,10 @@ homeController.addResolve({
 ## Set template
 `setTemplate(String template)`
 
-Set template for controller's route. Will throw error if **templateUrl** was set before.
+    NOTE: Template will be added to route instance that is attached to controller. So before this method you should call `addRoute()`
+    or `setRoute()` methods
 
-  NOTE: Template will be added to route instance that is attached to controller. So before this method you should call `addRoute()`
-  or `setRoute()` methods
+Set template for controller's route. Will throw error if **templateUrl** was set before.
 
 ```js
 import ControllerModel from 'valent/controller/controller-model';
@@ -142,10 +142,10 @@ homeController.setTemplate('<div>{{ controller.name }} </div>');
 ## Set template url
 `setTemplateUrl(String templateUrl)`
 
-Set templateUrl for controller's route.  Will throw error if **template** was set before.
+    NOTE: Template will be added to route instance that is attached to controller. So before this method you should call `addRoute()`
+    or `setRoute()` methods
 
-  NOTE: Template will be added to route instance that is attached to controller. So before this method you should call `addRoute()`
-  or `setRoute()` methods
+Set templateUrl for controller's route.  Will throw error if **template** was set before.
 
 ```js
 import ControllerModel from 'valent/controller/controller-model';
