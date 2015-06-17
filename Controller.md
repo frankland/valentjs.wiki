@@ -10,6 +10,7 @@
 - [Controller and template](#controller-and-template)
 - [Constructor arguments](#constructor-arguments)
 - [Destructor](#destructor)
+- [Debug](#debug)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -104,7 +105,7 @@ class HomeController {
   constructor() {
 
   }
-  
+
   destructor() {
 
   }
@@ -113,3 +114,19 @@ class HomeController {
 Controller('home.index')
     .src(HomeController);
 ```
+
+
+## Debug
+
+If in controller's constructor **debug** attribute was set to true - debug mode will be enabled.
+
+```js
+class HomeController {
+  constructor() {
+    this.debug = true;
+  }
+```
+
+In debug mode each change in controller's view will be logged to console.
+
+HERE WILL BE SCREENSHOOT

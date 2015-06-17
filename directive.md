@@ -10,6 +10,7 @@
 - [Destructor](#destructor)
 - [Directive params](#directive-params)
 - [Directive pipes](#directive-pipes)
+- [Debug](#debug)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -128,3 +129,28 @@ If try to get or start watching param that is not configured - error will be thr
 ## Directive pipes
 
 Here will be link to separated wiki page :)
+
+
+## Debug
+
+There are two wasy to enable debug mode:
+
+- As controller attribute (in this case debug mode will be enabled **for all directives** with the same name)
+- As directive params. In this case debug mode will be enabled **for certain** directive**
+
+```js
+class HomeController {
+  constructor() {
+    this.debug = true;
+  }
+```
+
+or
+
+```html
+<hello-world debug='true'></hello-world>
+```
+
+In debug mode each change in controller's view will be logged to console.
+
+HERE WILL BE SCREENSHOOT
