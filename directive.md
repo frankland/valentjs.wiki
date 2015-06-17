@@ -135,7 +135,7 @@ Here will be link to separated wiki page :)
 
 There are two wasy to enable debug mode:
 
-- As controller attribute (in this case debug mode will be enabled **for all directives** with the same name)
+- As controller attribute. In this case debug mode will be enabled **for all directives** with the same name
 ```js
 class HomeController {
 constructor() {
