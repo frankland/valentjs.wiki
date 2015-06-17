@@ -30,8 +30,7 @@ import ControllerModel from 'valent/controller/controller-model';
 import Valent from 'valent';
 
 class HomeController {
-    constructor() {
-    }
+  constructor() {}
 }
 
 var homeController = new ControllerModel('home.index');
@@ -125,6 +124,7 @@ class HomeController {
   constructor() {
     this.debug = true;
   }
+}
 ```
 
 In debug mode each change in controller's view will be logged to console.

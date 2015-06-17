@@ -9,7 +9,10 @@
 - [Directive controller's constructor arguments](#directive-controllers-constructor-arguments)
 - [Destructor](#destructor)
 - [Directive params](#directive-params)
+- [Dependencies between directives](#dependencies-between-directives)
 - [Directive pipes](#directive-pipes)
+- [Access to dircetive DOM element](#access-to-dircetive-dom-element)
+- [Require method](#require-method)
 - [Debug](#debug)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -124,21 +127,44 @@ Directive('hello-world')
 ```
 If try to get or start watching param that is not configured - error will be thrown.
 
+## Dependencies between directives
+
+To get access to required directives `.require(...controllers)` methods should be implemented at directive controller.
 
 ## Directive pipes
 
 Here will be link to separated wiki page :)
 
+## Access to dircetive DOM element
+`.link(DOM element, Object attrs)`
+
+Will be called if exists.
+
+Arguments:
+- element: root DOM element from directive template
+- attrs: object of all atributes that are added to directive in template
+
+## Require method
+
+To get access to required directives `.require(...controllers)` methods should be implemented at directive controller.
+```js
+class HelloWorldController {
+  constructor() {}
+  requrie(ngModel, panelRow) { }
+}
+```
+
 
 ## Debug
 
-There are two wasy to enable debug mode:
+There are two ways to enable debug mode:
 
 - As controller attribute. In this case debug mode will be enabled **for all directives** with the same name
 ```js
-class HomeController {
-constructor() {
-  this.debug = true;
+class HelloWorldController {
+  constructor() {
+    this.debug = true;
+  }
 }
 ```
 
